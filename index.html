@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rodin Maths Quiz</title>
+<style>
+body{font-family:Arial;text-align:center;background:#fff7e6;padding:20px}
+h1{color:#ff6600}
+button{background:#ff6600;color:white;padding:12px 25px;border:none;border-radius:10px;font-size:18px;margin-top:10px}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{padding:10px;font-size:18px;width:80px;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>⭐ Rodin Maths Quiz ⭐</h1>
+<p>Answer 5 questions. Get 5 Stars!</p>
+<p id="question">1. 1 + 1 = ?</p>
+<input type="number" id="answer" placeholder="?">
+<br>
+<button onclick="check()">Submit Answer</button>
+<p id="result"></p>
+<p id="score">Stars: 0 ⭐</p>
+</div>
+<script>
+let questions=[
+{q:"1. 1 + 1 = ?",a:2},
+{q:"2. 6 x 4 = ?",a:24},
+{q:"3. 10 + 5 = ?",a:15},
+{q:"4. 20 - 7 = ?",a:13},
+{q:"5. 3 x 3 = ?",a:9}
+];
+let current=0;
+let stars=0;
+function check(){
+let userAns=document.getElementById("answer").value;
+if(userAns==questions[current].a){stars++;document.getElementById("result").innerHTML="Correct! ✅";}
+else{document.getElementById("result").innerHTML="Try again! Answer was "+questions[current].a;}
+document.getElementById("score").innerHTML="Stars: "+stars+" ⭐";
+current++;
+document.getElementById("answer").value="";
+if(current<questions.length){document.getElementById("question").innerHTML=questions[current].q;}
+else{document.getElementById("question").innerHTML="Finished! You got "+stars+" / 5 Stars!";document.getElementById("result").innerHTML="Well done! You are a Maths Star with Rodin!";}
+}
+</script>
+</body>
+</html>
